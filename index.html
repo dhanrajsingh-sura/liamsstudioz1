@@ -71,17 +71,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500 hover:text-white transition">
-          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-blue-400"></i>
-          <span class="hidden sm:inline">Creator Studio</span>
-        </button>
-
-        <button id="authNavBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-200 hover:bg-blue-500/20 transition">
-          <i data-lucide="user" class="h-3.5 w-3.5"></i>
-          <span id="authNavLabel">Log In / Sign Up</span>
-        </button>
-
-        <a href="https://www.youtube.com/@LiamAIStudioz" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 transition">
+        <a href="https://www.youtube.com/@LiamAIStudioz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 transition">
           <i data-lucide="youtube" class="h-4 w-4"></i>
           <span>YouTube</span>
         </a>
@@ -101,7 +91,7 @@
           Free Prompts, PDF Sheets &amp; <span class="text-blue-400">Creator Bundles</span>
         </h1>
         <p class="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-          Grab the exact prompts, PDF guides, and workflow kits mentioned in my YouTube tutorials. Sign in to save items to your personal library—free or pro.
+          Grab the exact prompts, PDF guides, and workflow kits mentioned in my YouTube tutorials. Save items to your personal library—all 100% free.
         </p>
 
         <!-- Search Box -->
@@ -124,7 +114,7 @@
         <div class="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
           <div class="flex items-center gap-2">
             <i data-lucide="layers" class="h-4 w-4 text-blue-400"></i>
-            <span><strong id="kitCountStat" class="text-white">8</strong> Digital Kits</span>
+            <span><strong id="kitCountStat" class="text-white">7</strong> Digital Kits</span>
           </div>
           <div class="flex items-center gap-2">
             <i data-lucide="file-text" class="h-4 w-4 text-emerald-400"></i>
@@ -144,17 +134,12 @@
     <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Prompts &amp; Digital Products</h2>
-        <p class="mt-1 text-sm text-slate-400">Filter by free/paid, niche, or your saved library.</p>
+        <p class="mt-1 text-sm text-slate-400">Filter by niche or your saved library—every kit is free to copy and download.</p>
       </div>
 
-      <!-- Price Filter + Category Filter Pills -->
-      <div class="flex flex-col gap-2.5 sm:items-end">
-        <div id="priceFilters" class="flex flex-wrap items-center gap-1.5">
-          <!-- Rendered via JS -->
-        </div>
-        <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
-          <!-- Rendered via JS -->
-        </div>
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
+        <!-- Rendered via JS -->
       </div>
     </div>
 
@@ -325,7 +310,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span id="modalCategory" class="rounded-md bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-300"></span>
             <span id="modalFormat" class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-300"></span>
-            <span id="modalPriceBadge" class="rounded-md px-2 py-0.5 text-xs font-semibold"></span>
+            <span id="modalPriceBadge" class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">FREE</span>
             <span id="modalEpisode" class="text-xs text-slate-400"></span>
           </div>
           <h3 id="modalTitle" class="mt-1.5 font-display text-xl font-bold text-white"></h3>
@@ -337,13 +322,6 @@
 
       <div class="overflow-y-auto px-6 py-5 space-y-4">
         <p id="modalDesc" class="text-sm text-slate-300"></p>
-        <div id="modalLockedNotice" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-          <div class="flex items-center gap-2 font-semibold">
-            <i data-lucide="lock" class="h-4 w-4"></i>
-            <span>Pro Digital Product — Unlock to Copy &amp; Download</span>
-          </div>
-          <p class="mt-1 text-xs text-amber-100/80">Click Unlock below to get instant lifetime access in your viewer library (try promo code <strong class="text-white">FREE100</strong> to test free unlock).</p>
-        </div>
         <div id="modalContentWrap" class="rounded-xl border border-slate-800 bg-[#0A0D14] p-4">
           <div class="mb-2 flex items-center justify-between text-xs text-slate-400">
             <span class="font-semibold text-slate-300">Included Content / Master Prompt</span>
@@ -370,210 +348,6 @@
             <i data-lucide="copy" class="h-4 w-4"></i>
             <span id="modalCopyLabel">Copy Full Prompt</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Viewer Auth Modal (Log In / Sign Up / Account) -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-[#111726] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <h3 id="authModalTitle" class="font-display text-lg font-bold text-white">Viewer Account</h3>
-        <button id="closeAuthModalBtn" type="button" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-
-      <!-- Logged Out View -->
-      <div id="authLoggedOutView" class="p-6 space-y-4">
-        <div class="grid grid-cols-2 rounded-xl bg-[#0A0D14] p-1 border border-slate-800">
-          <button id="tabLoginBtn" type="button" class="rounded-lg bg-blue-600 py-2 text-xs font-semibold text-white transition">Log In</button>
-          <button id="tabSignupBtn" type="button" class="rounded-lg py-2 text-xs font-semibold text-slate-400 hover:text-white transition">Sign Up</button>
-        </div>
-
-        <form id="authForm" class="space-y-3.5">
-          <div id="signupNameWrap" class="hidden">
-            <label for="authName" class="block text-xs font-semibold text-slate-300 mb-1">Your Name</label>
-            <input id="authName" type="text" placeholder="Alex Rivera" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="authEmail" class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-            <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="authPassword" class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-            <input id="authPassword" type="password" required minlength="4" placeholder="••••••••" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-          </div>
-          <p id="authErrorMsg" class="hidden text-xs text-rose-400"></p>
-          <button id="authSubmitBtn" type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition">Log In</button>
-        </form>
-
-        <div class="border-t border-slate-800 pt-3 text-center">
-          <button id="demoLoginBtn" type="button" class="text-xs font-semibold text-blue-400 hover:text-blue-300">
-            Quick Demo Viewer Login (demo@viewer.com)
-          </button>
-        </div>
-      </div>
-
-      <!-- Logged In Account View -->
-      <div id="authLoggedInView" class="hidden p-6 space-y-4">
-        <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0A0D14] p-4">
-          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600/20 text-blue-400 font-display font-bold text-lg" id="accountInitial">L</div>
-          <div>
-            <p id="accountName" class="font-semibold text-white text-sm"></p>
-            <p id="accountEmail" class="text-xs text-slate-400"></p>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="rounded-xl border border-slate-800 bg-[#0A0D14] p-3">
-            <span id="accountUnlockedCount" class="font-display text-xl font-bold text-white block">0</span>
-            <span class="text-xs text-slate-400">Unlocked Kits</span>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-[#0A0D14] p-3">
-            <span id="accountSavedCount" class="font-display text-xl font-bold text-white block">0</span>
-            <span class="text-xs text-slate-400">Saved Bookmarks</span>
-          </div>
-        </div>
-        <div class="flex gap-2.5">
-          <button id="viewMyLibraryBtn" type="button" class="flex-1 rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition">Open My Library</button>
-          <button id="logoutBtn" type="button" class="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Log Out</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Checkout Modal for Paid Digital Products -->
-  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-[#111726] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <h3 class="font-display text-lg font-bold text-white">Unlock Digital Product</h3>
-        <button id="closeCheckoutBtn" type="button" aria-label="Close checkout" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <form id="checkoutForm" class="p-6 space-y-4">
-        <div class="rounded-xl border border-slate-800 bg-[#0A0D14] p-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span id="checkoutFormat" class="text-xs font-semibold text-blue-400"></span>
-              <h4 id="checkoutTitle" class="font-display text-base font-bold text-white mt-0.5"></h4>
-            </div>
-            <span id="checkoutPrice" class="font-display text-xl font-bold text-emerald-400"></span>
-          </div>
-        </div>
-
-        <div>
-          <label for="promoInput" class="block text-xs font-semibold text-slate-300 mb-1">Promo Code (optional — try <span class="text-blue-400">FREE100</span> or <span class="text-blue-400">LIAM50</span>)</label>
-          <div class="flex gap-2">
-            <input id="promoInput" type="text" placeholder="Enter code..." class="flex-1 rounded-lg border border-slate-700 bg-[#0A0D14] px-3 py-2 text-sm text-white uppercase focus:border-blue-500 focus:outline-none" />
-            <button id="applyPromoBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500">Apply</button>
-          </div>
-          <p id="promoFeedback" class="mt-1 text-xs text-slate-400"></p>
-        </div>
-
-        <div id="paymentMethodWrap">
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Payment Method (Preview Checkout)</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-pay="Card" class="pay-method-btn rounded-lg border border-blue-500 bg-blue-500/15 py-2 text-xs font-semibold text-white">Card</button>
-            <button type="button" data-pay="UPI" class="pay-method-btn rounded-lg border border-slate-700 bg-[#0A0D14] py-2 text-xs font-semibold text-slate-300">UPI</button>
-            <button type="button" data-pay="PayPal" class="pay-method-btn rounded-lg border border-slate-700 bg-[#0A0D14] py-2 text-xs font-semibold text-slate-300">PayPal</button>
-          </div>
-        </div>
-
-        <button id="confirmPurchaseBtn" type="submit" class="w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition">
-          Complete &amp; Unlock Now
-        </button>
-        <p class="text-[11px] text-center text-slate-400">Interactive preview checkout. Connect Stripe, Razorpay, or Lemon Squeezy when deploying live.</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. Creator Studio Modal (Add / Edit / Upload PDF Drops) -->
-  <div id="addPromptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#111726] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <div>
-          <h3 class="font-display text-lg font-bold text-white">Creator Studio — Manage Drops &amp; PDFs</h3>
-          <p class="text-xs text-slate-400">Add a new prompt or upload a PDF right after publishing a YouTube video.</p>
-        </div>
-        <button id="closeAddModalBtn" type="button" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-
-      <div class="overflow-y-auto px-6 py-5 space-y-6">
-        <form id="addPromptForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="newTitle" class="block text-xs font-semibold text-slate-300 mb-1">Product / Prompt Title</label>
-              <input id="newTitle" type="text" required placeholder="e.g., Video #07 Stickman PDF Guide" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-            </div>
-            <div>
-              <label for="newEpisode" class="block text-xs font-semibold text-slate-300 mb-1">Video / Episode Tag</label>
-              <input id="newEpisode" type="text" value="Video #07" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="newCategory" class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
-              <select id="newCategory" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none">
-                <option value="Stickman & 2D">Stickman &amp; 2D</option>
-                <option value="Vox & Docs">Vox &amp; Docs</option>
-                <option value="Voice & SFX">Voice &amp; SFX</option>
-                <option value="YouTube Growth">YouTube Growth</option>
-              </select>
-            </div>
-            <div>
-              <label for="newFormat" class="block text-xs font-semibold text-slate-300 mb-1">Deliverable Type</label>
-              <select id="newFormat" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none">
-                <option value="PDF + Prompt">PDF + Prompt</option>
-                <option value="Master Prompt">Master Prompt</option>
-                <option value="PDF Guide">PDF Guide</option>
-                <option value="Template Pack">Template Pack</option>
-              </select>
-            </div>
-            <div>
-              <label for="newPrice" class="block text-xs font-semibold text-slate-300 mb-1">Price (USD, 0 = Free)</label>
-              <input id="newPrice" type="number" min="0" step="1" value="0" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label for="newDesc" class="block text-xs font-semibold text-slate-300 mb-1">Short Description</label>
-            <input id="newDesc" type="text" required placeholder="What does the viewer get?" class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none" />
-          </div>
-
-          <div>
-            <label for="newFileInput" class="block text-xs font-semibold text-slate-300 mb-1">Attach PDF or Prompt Sheet File (Optional)</label>
-            <input id="newFileInput" type="file" accept=".pdf,.txt,.md,.json,.zip" class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600/20 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-blue-300 hover:file:bg-blue-600/30" />
-            <p id="attachedFileNote" class="mt-1 text-[11px] text-slate-400">If no file is attached, viewers can still download the prompt below as a formatted PDF automatically.</p>
-          </div>
-
-          <div>
-            <label for="newPrompt" class="block text-xs font-semibold text-slate-300 mb-1">Prompt / Sheet Content</label>
-            <textarea id="newPrompt" rows="4" required placeholder="Paste the prompt or checklist text..." class="w-full rounded-lg border border-slate-700 bg-[#0A0D14] px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button id="exportCatalogBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-blue-500 hover:text-white">
-              <i data-lucide="download" class="h-3.5 w-3.5"></i>
-              <span>Export Catalog JSON</span>
-            </button>
-            <div class="flex gap-2">
-              <button id="cancelAddBtn" type="button" class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800">Close</button>
-              <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500">Publish Drop</button>
-            </div>
-          </div>
-        </form>
-
-        <!-- Quick Manage Existing Drops -->
-        <div class="border-t border-slate-800 pt-4">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Live Store Items (Toggle Free/Paid or Remove)</h4>
-          <div id="adminList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-            <!-- Rendered via JS -->
-          </div>
         </div>
       </div>
     </div>
@@ -672,12 +446,12 @@ Generate:
         title: 'Complete Faceless Channel Launch Pack (50+ Prompts)',
         category: 'YouTube Growth',
         format: 'Template Pack',
-        price: 19,
-        episode: 'Pro Bundle',
+        price: 0,
+        episode: 'Creator Bundle',
         tools: ['Gemini', 'Remotion', 'ElevenLabs', 'Canva'],
         description: 'Full digital product bundle: 50 tested prompt sheets, 6-beat retention script templates, thumbnail frameworks, and YPP checklist PDF.',
-        tip: 'Use promo code FREE100 during checkout if you want to preview the unlock flow for free.',
-        prompt: `LIAM AI STUDIOZ — COMPLETE FACELESS CREATOR BUNDLE (PRO EDITION)
+        tip: 'Customize the 6-beat script template and thumbnail layers for your niche before recording.',
+        prompt: `LIAM AI STUDIOZ — COMPLETE FACELESS CREATOR BUNDLE
 
 1. 50-Niche Viral Hook Bank:
    - "I tested [Tool] vs [Paid Tool] on the exact same 60s script..."
@@ -723,10 +497,10 @@ Paste raw script below:
         title: 'High-CTR Faceless Title & Thumbnail Prompt Sheet',
         category: 'YouTube Growth',
         format: 'PDF + Prompt',
-        price: 9,
-        episode: 'Pro Sheet',
+        price: 0,
+        episode: 'Creator Sheet',
         tools: ['Gemini', 'Canva'],
-        description: 'Pro prompt sheet generating 10 curiosity-gap titles with proven objection killers plus 3 high-contrast thumbnail visual layouts.',
+        description: 'Prompt sheet generating 10 curiosity-gap titles with proven objection killers plus 3 high-contrast thumbnail visual layouts.',
         tip: 'Never repeat the exact words of your title on the thumbnail—let the thumbnail show the visual result and 2–3 punchy words.',
         prompt: `Act as a YouTube packaging strategist for an AI video tutorial channel.
 
@@ -763,52 +537,24 @@ Audit and return:
     ];
 
     const CATEGORIES = ['All', 'Stickman & 2D', 'Vox & Docs', 'Voice & SFX', 'YouTube Growth', 'My Library'];
-    const PRICE_FILTERS = ['All Items', 'Free Only', 'Pro / Paid'];
 
     let prompts = [...INITIAL_PROMPTS];
-    let currentUser = null; // { name, email }
-    let usersDb = {}; // email -> { name, email, password }
     let savedIds = [];
-    let unlockedIds = [];
     let activeCategory = 'All';
-    let activePriceFilter = 'All Items';
     let searchQuery = '';
     let activeModalPromptId = null;
-    let checkoutItemId = null;
-    let checkoutDiscount = 0;
-    let authMode = 'login';
-    let pendingFileData = null; // { name, dataUrl }
     let toastTimer = null;
 
     // Load persisted state safely
     try {
-      const storedUsers = localStorage.getItem('liam_users_db');
-      if (storedUsers) usersDb = JSON.parse(storedUsers);
-      const storedUser = localStorage.getItem('liam_current_user');
-      if (storedUser) currentUser = JSON.parse(storedUser);
       const storedSaved = localStorage.getItem('liam_ai_saved_ids');
       if (storedSaved) savedIds = JSON.parse(storedSaved);
-      const storedUnlocked = localStorage.getItem('liam_ai_unlocked_ids');
-      if (storedUnlocked) unlockedIds = JSON.parse(storedUnlocked);
-      const storedCatalog = localStorage.getItem('liam_ai_catalog_v2');
-      if (storedCatalog) {
-        const parsed = JSON.parse(storedCatalog);
-        if (Array.isArray(parsed) && parsed.length) prompts = parsed;
-      }
     } catch (e) {}
 
     function persistState() {
       try {
-        localStorage.setItem('liam_users_db', JSON.stringify(usersDb));
-        localStorage.setItem('liam_current_user', JSON.stringify(currentUser));
         localStorage.setItem('liam_ai_saved_ids', JSON.stringify(savedIds));
-        localStorage.setItem('liam_ai_unlocked_ids', JSON.stringify(unlockedIds));
-        localStorage.setItem('liam_ai_catalog_v2', JSON.stringify(prompts));
       } catch (e) {}
-    }
-
-    function isItemUnlocked(item) {
-      return Number(item.price || 0) === 0 || unlockedIds.includes(item.id);
     }
 
     function showToast(msg) {
@@ -905,24 +651,10 @@ Audit and return:
     }
 
     function downloadItemFile(item) {
-      if (!isItemUnlocked(item)) {
-        openCheckoutModal(item.id);
-        return;
-      }
       if (!savedIds.includes(item.id)) {
         savedIds.push(item.id);
         persistState();
         renderAll();
-      }
-      if (item.attachedFile && item.attachedFile.dataUrl) {
-        const a = document.createElement('a');
-        a.href = item.attachedFile.dataUrl;
-        a.download = item.attachedFile.name || (item.id + '.pdf');
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast(`Downloaded ${item.attachedFile.name}`);
-        return;
       }
       const blob = generatePdfBlob(item.title, `Liam AI Studioz • ${item.episode} • ${item.category}`, item.prompt);
       const url = URL.createObjectURL(blob);
@@ -949,54 +681,9 @@ Audit and return:
       if (activeModalPromptId === id) updateModalUI(prompts.find(p => p.id === id));
     }
 
-    function updateAuthUI() {
-      const navLabel = document.getElementById('authNavLabel');
-      const loggedOut = document.getElementById('authLoggedOutView');
-      const loggedIn = document.getElementById('authLoggedInView');
-      if (currentUser) {
-        navLabel.textContent = currentUser.name.split(' ')[0] + ' • Account';
-        loggedOut.classList.add('hidden');
-        loggedIn.classList.remove('hidden');
-        document.getElementById('accountInitial').textContent = currentUser.name.charAt(0).toUpperCase();
-        document.getElementById('accountName').textContent = currentUser.name;
-        document.getElementById('accountEmail').textContent = currentUser.email;
-        document.getElementById('accountUnlockedCount').textContent = String(unlockedIds.length);
-        document.getElementById('accountSavedCount').textContent = String(savedIds.length);
-      } else {
-        navLabel.textContent = 'Log In / Sign Up';
-        loggedOut.classList.remove('hidden');
-        loggedIn.classList.add('hidden');
-      }
-    }
-
-    function setAuthTab(mode) {
-      authMode = mode;
-      const isSignup = mode === 'signup';
-      document.getElementById('signupNameWrap').classList.toggle('hidden', !isSignup);
-      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Free Account' : 'Log In';
-      document.getElementById('tabLoginBtn').className = !isSignup
-        ? 'rounded-lg bg-blue-600 py-2 text-xs font-semibold text-white transition'
-        : 'rounded-lg py-2 text-xs font-semibold text-slate-400 hover:text-white transition';
-      document.getElementById('tabSignupBtn').className = isSignup
-        ? 'rounded-lg bg-blue-600 py-2 text-xs font-semibold text-white transition'
-        : 'rounded-lg py-2 text-xs font-semibold text-slate-400 hover:text-white transition';
-      document.getElementById('authErrorMsg').classList.add('hidden');
-    }
-
-    function openAuthModal() {
-      updateAuthUI();
-      document.getElementById('authModal').classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.add('hidden');
-    }
-
     function updateModalUI(item) {
       if (!item) return;
-      const unlocked = isItemUnlocked(item);
       const isSaved = savedIds.includes(item.id);
-      const price = Number(item.price || 0);
 
       document.getElementById('modalCategory').textContent = item.category;
       document.getElementById('modalFormat').textContent = item.format || 'Prompt Kit';
@@ -1005,24 +692,12 @@ Audit and return:
       document.getElementById('modalDesc').textContent = item.description;
 
       const priceBadge = document.getElementById('modalPriceBadge');
-      if (price === 0) {
-        priceBadge.textContent = 'FREE';
-        priceBadge.className = 'rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300';
-      } else if (unlocked) {
-        priceBadge.textContent = 'UNLOCKED';
-        priceBadge.className = 'rounded-md bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-300';
-      } else {
-        priceBadge.textContent = `$${price}`;
-        priceBadge.className = 'rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-300';
-      }
+      priceBadge.textContent = 'FREE';
+      priceBadge.className = 'rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300';
 
-      document.getElementById('modalLockedNotice').classList.toggle('hidden', unlocked);
-      document.getElementById('modalContentWrap').classList.toggle('hidden', !unlocked);
-      document.getElementById('modalDownloadPdfBtn').classList.toggle('hidden', !unlocked);
       document.getElementById('modalPromptText').textContent = item.prompt;
       document.getElementById('modalCharCount').textContent = item.prompt.length + ' chars';
       document.getElementById('modalTip').textContent = item.tip || 'Paste into Gemini or ChatGPT and customize for your topic.';
-      document.getElementById('modalCopyLabel').textContent = unlocked ? 'Copy Full Prompt' : `Unlock for $${price}`;
 
       const bmLabel = document.getElementById('modalBookmarkLabel');
       const bmBtn = document.getElementById('modalBookmarkBtn');
@@ -1045,45 +720,7 @@ Audit and return:
       activeModalPromptId = null;
     }
 
-    function openCheckoutModal(id) {
-      const item = prompts.find(p => p.id === id);
-      if (!item) return;
-      if (!currentUser) {
-        showToast('Please log in or sign up to unlock Pro products');
-        openAuthModal();
-        return;
-      }
-      checkoutItemId = id;
-      checkoutDiscount = 0;
-      document.getElementById('checkoutFormat').textContent = item.format || 'Digital Product';
-      document.getElementById('checkoutTitle').textContent = item.title;
-      document.getElementById('checkoutPrice').textContent = `$${item.price}`;
-      document.getElementById('promoInput').value = '';
-      document.getElementById('promoFeedback').textContent = '';
-      document.getElementById('paymentMethodWrap').classList.remove('hidden');
-      document.getElementById('checkoutModal').classList.remove('hidden');
-    }
-
-    function closeCheckoutModal() {
-      document.getElementById('checkoutModal').classList.add('hidden');
-      checkoutItemId = null;
-    }
-
     function renderFilters() {
-      const priceEl = document.getElementById('priceFilters');
-      priceEl.innerHTML = '';
-      PRICE_FILTERS.forEach(pf => {
-        const active = activePriceFilter === pf;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = active
-          ? 'rounded-md bg-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-900 transition'
-          : 'rounded-md border border-slate-800 bg-[#111726] px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white transition';
-        btn.textContent = pf;
-        btn.addEventListener('click', () => { activePriceFilter = pf; renderAll(); });
-        priceEl.appendChild(btn);
-      });
-
       const catEl = document.getElementById('categoryFilters');
       catEl.innerHTML = '';
       CATEGORIES.forEach(cat => {
@@ -1093,7 +730,7 @@ Audit and return:
         btn.className = isActive
           ? 'rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/30 transition'
           : 'rounded-lg border border-slate-700 bg-[#111726] px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white transition';
-        const libCount = new Set([...savedIds, ...unlockedIds]).size;
+        const libCount = savedIds.length;
         btn.textContent = cat === 'My Library' ? `My Library (${libCount})` : cat;
         btn.addEventListener('click', () => { activeCategory = cat; renderAll(); });
         catEl.appendChild(btn);
@@ -1106,10 +743,8 @@ Audit and return:
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = prompts.filter(item => {
-        const price = Number(item.price || 0);
-        const inLib = savedIds.includes(item.id) || unlockedIds.includes(item.id);
+        const inLib = savedIds.includes(item.id);
         const matchesCat = activeCategory === 'All' ? true : activeCategory === 'My Library' ? inLib : item.category === activeCategory;
-        const matchesPrice = activePriceFilter === 'All Items' ? true : activePriceFilter === 'Free Only' ? price === 0 : price > 0;
         const matchesSearch = !q || (
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
@@ -1118,12 +753,12 @@ Audit and return:
           item.prompt.toLowerCase().includes(q) ||
           (item.tools && item.tools.some(t => t.toLowerCase().includes(q)))
         );
-        return matchesCat && matchesPrice && matchesSearch;
+        return matchesCat && matchesSearch;
       });
 
       grid.innerHTML = '';
       document.getElementById('kitCountStat').textContent = String(prompts.length);
-      document.getElementById('savedCountStat').textContent = String(new Set([...savedIds, ...unlockedIds]).size);
+      document.getElementById('savedCountStat').textContent = String(savedIds.length);
 
       if (filtered.length === 0) {
         empty.classList.remove('hidden');
@@ -1132,26 +767,18 @@ Audit and return:
       empty.classList.add('hidden');
 
       filtered.forEach(item => {
-        const price = Number(item.price || 0);
-        const unlocked = isItemUnlocked(item);
         const isSaved = savedIds.includes(item.id);
         const card = document.createElement('article');
         card.className = 'glass-card flex flex-col justify-between rounded-2xl p-5';
 
-        const pricePill = price === 0
-          ? `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">FREE</span>`
-          : unlocked
-            ? `<span class="rounded-md bg-blue-500/20 px-2 py-0.5 text-[11px] font-semibold text-blue-300">OWNED</span>`
-            : `<span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">$${price}</span>`;
+        const pricePill = `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">FREE</span>`;
 
         const toolsHtml = (item.tools || []).map(t =>
           `<span class="rounded bg-slate-800/90 px-2 py-0.5 text-[11px] font-medium text-slate-300">${escapeHtml(t)}</span>`
         ).join('');
 
-        const primaryBtn = unlocked
-          ? `<button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-500 transition"><i data-lucide="copy" class="h-3.5 w-3.5"></i><span>Copy</span></button>
-             <button type="button" data-action="download" data-id="${escapeHtml(item.id)}" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500 hover:text-white transition"><i data-lucide="download" class="h-3.5 w-3.5"></i><span>PDF</span></button>`
-          : `<button type="button" data-action="unlock" data-id="${escapeHtml(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition"><i data-lucide="lock-open" class="h-3.5 w-3.5"></i><span>Unlock ($${price})</span></button>`;
+        const primaryBtn = `<button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-500 transition"><i data-lucide="copy" class="h-3.5 w-3.5"></i><span>Copy</span></button>
+             <button type="button" data-action="download" data-id="${escapeHtml(item.id)}" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500 hover:text-white transition"><i data-lucide="download" class="h-3.5 w-3.5"></i><span>PDF</span></button>`;
 
         card.innerHTML = `
           <div>
@@ -1174,7 +801,7 @@ Audit and return:
 
           <div class="mt-5 flex items-center gap-2 border-t border-slate-800/80 pt-4">
             ${primaryBtn}
-            <button type="button" data-action="view" data-id="${escapeHtml(item.id)}" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500 hover:text-white transition">
+            <button type="button" data-action="view" data-id="${escapeHtml(item.id)}" aria-label="Preview kit" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500 hover:text-white transition">
               <i data-lucide="eye" class="h-3.5 w-3.5"></i>
             </button>
           </div>
@@ -1185,27 +812,6 @@ Audit and return:
       if (window.lucide) lucide.createIcons();
     }
 
-    function renderAdminList() {
-      const list = document.getElementById('adminList');
-      list.innerHTML = '';
-      prompts.forEach(item => {
-        const price = Number(item.price || 0);
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-[#0A0D14] px-3 py-2 text-xs';
-        row.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <p class="truncate font-semibold text-white">${escapeHtml(item.title)}</p>
-            <p class="text-[11px] text-slate-400">${escapeHtml(item.episode)} • ${escapeHtml(item.format || 'Prompt')} • ${price === 0 ? 'Free' : '$' + price}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-admin="togglePrice" data-id="${escapeHtml(item.id)}" class="rounded border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:border-blue-500 hover:text-white">${price === 0 ? 'Make $9' : 'Make Free'}</button>
-            <button type="button" data-admin="delete" data-id="${escapeHtml(item.id)}" class="rounded border border-rose-500/30 px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-500/15">Delete</button>
-          </div>
-        `;
-        list.appendChild(row);
-      });
-    }
-
     function escapeHtml(str) {
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -1213,8 +819,6 @@ Audit and return:
     function renderAll() {
       renderFilters();
       renderPrompts();
-      renderAdminList();
-      updateAuthUI();
     }
 
     // Grid actions
@@ -1228,24 +832,7 @@ Audit and return:
       if (action === 'copy') copyText(item.prompt, `Copied "${item.title}"`);
       else if (action === 'download') downloadItemFile(item);
       else if (action === 'view') openPromptModal(item.id);
-      else if (action === 'unlock') openCheckoutModal(item.id);
       else if (action === 'save') toggleSave(item.id);
-    });
-
-    // Admin list actions
-    document.getElementById('adminList').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-admin]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      if (btn.dataset.admin === 'delete') {
-        prompts = prompts.filter(p => p.id !== id);
-        showToast('Item removed from store');
-      } else if (btn.dataset.admin === 'togglePrice') {
-        prompts = prompts.map(p => p.id === id ? { ...p, price: Number(p.price || 0) === 0 ? 9 : 0 } : p);
-        showToast('Pricing updated');
-      }
-      persistState();
-      renderAll();
     });
 
     // Search
@@ -1262,7 +849,7 @@ Audit and return:
       renderPrompts(); searchInput.focus();
     });
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      activeCategory = 'All'; activePriceFilter = 'All Items'; searchQuery = ''; searchInput.value = '';
+      activeCategory = 'All'; searchQuery = ''; searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       renderAll();
     });
@@ -1272,9 +859,7 @@ Audit and return:
     document.getElementById('promptModal').addEventListener('click', (e) => { if (e.target.id === 'promptModal') closePromptModal(); });
     document.getElementById('modalCopyBtn').addEventListener('click', () => {
       const item = prompts.find(p => p.id === activeModalPromptId);
-      if (!item) return;
-      if (isItemUnlocked(item)) copyText(item.prompt, 'Full prompt copied!');
-      else { closePromptModal(); openCheckoutModal(item.id); }
+      if (item) copyText(item.prompt, 'Full prompt copied!');
     });
     document.getElementById('modalDownloadPdfBtn').addEventListener('click', () => {
       const item = prompts.find(p => p.id === activeModalPromptId);
@@ -1282,189 +867,6 @@ Audit and return:
     });
     document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
       if (activeModalPromptId) toggleSave(activeModalPromptId);
-    });
-
-    // Auth Modal Events
-    document.getElementById('authNavBtn').addEventListener('click', openAuthModal);
-    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
-    document.getElementById('authModal').addEventListener('click', (e) => { if (e.target.id === 'authModal') closeAuthModal(); });
-    document.getElementById('tabLoginBtn').addEventListener('click', () => setAuthTab('login'));
-    document.getElementById('tabSignupBtn').addEventListener('click', () => setAuthTab('signup'));
-
-    document.getElementById('authForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('authEmail').value.trim().toLowerCase();
-      const password = document.getElementById('authPassword').value;
-      const name = document.getElementById('authName').value.trim() || email.split('@')[0];
-      const errEl = document.getElementById('authErrorMsg');
-
-      if (authMode === 'signup') {
-        usersDb[email] = { name, email, password };
-        currentUser = { name, email };
-        persistState();
-        updateAuthUI();
-        closeAuthModal();
-        showToast(`Welcome, ${name}!`);
-      } else {
-        const existing = usersDb[email];
-        if (existing && existing.password !== password) {
-          errEl.textContent = 'Incorrect password for that email.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        currentUser = existing ? { name: existing.name, email } : { name, email };
-        if (!existing) usersDb[email] = { name, email, password };
-        persistState();
-        updateAuthUI();
-        closeAuthModal();
-        showToast(`Logged in as ${currentUser.name}`);
-      }
-      e.target.reset();
-    });
-
-    document.getElementById('demoLoginBtn').addEventListener('click', () => {
-      currentUser = { name: 'Demo Viewer', email: 'demo@viewer.com' };
-      persistState();
-      updateAuthUI();
-      closeAuthModal();
-      showToast('Logged in as Demo Viewer');
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      currentUser = null;
-      persistState();
-      updateAuthUI();
-      closeAuthModal();
-      showToast('Logged out');
-    });
-
-    document.getElementById('viewMyLibraryBtn').addEventListener('click', () => {
-      activeCategory = 'My Library';
-      renderAll();
-      closeAuthModal();
-      document.getElementById('prompts').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // Checkout Modal Events
-    document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckoutModal);
-    document.getElementById('checkoutModal').addEventListener('click', (e) => { if (e.target.id === 'checkoutModal') closeCheckoutModal(); });
-    document.querySelectorAll('.pay-method-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pay-method-btn').forEach(b => {
-          b.className = 'pay-method-btn rounded-lg border border-slate-700 bg-[#0A0D14] py-2 text-xs font-semibold text-slate-300';
-        });
-        btn.className = 'pay-method-btn rounded-lg border border-blue-500 bg-blue-500/15 py-2 text-xs font-semibold text-white';
-      });
-    });
-
-    document.getElementById('applyPromoBtn').addEventListener('click', () => {
-      const item = prompts.find(p => p.id === checkoutItemId);
-      if (!item) return;
-      const code = document.getElementById('promoInput').value.trim().toUpperCase();
-      const fb = document.getElementById('promoFeedback');
-      if (code === 'FREE100') {
-        checkoutDiscount = 1;
-        document.getElementById('checkoutPrice').textContent = '$0';
-        document.getElementById('paymentMethodWrap').classList.add('hidden');
-        fb.textContent = '100% off applied!';
-        fb.className = 'mt-1 text-xs text-emerald-400';
-      } else if (code === 'LIAM50') {
-        checkoutDiscount = 0.5;
-        document.getElementById('checkoutPrice').textContent = `$${(item.price * 0.5).toFixed(2)}`;
-        document.getElementById('paymentMethodWrap').classList.remove('hidden');
-        fb.textContent = '50% off applied!';
-        fb.className = 'mt-1 text-xs text-emerald-400';
-      } else {
-        checkoutDiscount = 0;
-        document.getElementById('checkoutPrice').textContent = `$${item.price}`;
-        document.getElementById('paymentMethodWrap').classList.remove('hidden');
-        fb.textContent = 'Invalid code. Try FREE100 or LIAM50.';
-        fb.className = 'mt-1 text-xs text-rose-400';
-      }
-    });
-
-    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const item = prompts.find(p => p.id === checkoutItemId);
-      if (!item) return;
-      if (!unlockedIds.includes(item.id)) unlockedIds.push(item.id);
-      if (!savedIds.includes(item.id)) savedIds.push(item.id);
-      persistState();
-      renderAll();
-      const unlockedId = item.id;
-      closeCheckoutModal();
-      showToast(`Unlocked "${item.title}"!`);
-      openPromptModal(unlockedId);
-    });
-
-    // Creator Studio Modal Events
-    const addModal = document.getElementById('addPromptModal');
-    function closeAddModal() { addModal.classList.add('hidden'); }
-    document.getElementById('openAddModalBtn').addEventListener('click', () => {
-      renderAdminList();
-      addModal.classList.remove('hidden');
-    });
-    document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
-    document.getElementById('cancelAddBtn').addEventListener('click', closeAddModal);
-    addModal.addEventListener('click', (e) => { if (e.target.id === 'addPromptModal') closeAddModal(); });
-
-    document.getElementById('newFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) { pendingFileData = null; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        pendingFileData = { name: file.name, dataUrl: reader.result };
-        document.getElementById('attachedFileNote').textContent = `Attached: ${file.name} (ready to publish)`;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('addPromptForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('newTitle').value.trim();
-      const episode = document.getElementById('newEpisode').value.trim() || 'New Drop';
-      const category = document.getElementById('newCategory').value;
-      const format = document.getElementById('newFormat').value;
-      const price = Math.max(0, Number(document.getElementById('newPrice').value || 0));
-      const description = document.getElementById('newDesc').value.trim();
-      const promptText = document.getElementById('newPrompt').value.trim();
-      if (!title || !description || !promptText) return;
-
-      const newKit = {
-        id: 'drop-' + Date.now(),
-        title,
-        category,
-        format,
-        price,
-        episode,
-        tools: ['Gemini', 'Liam AI Studioz'],
-        description,
-        tip: 'Customize the bracketed sections to match your video.',
-        prompt: promptText,
-        attachedFile: pendingFileData
-      };
-      prompts.unshift(newKit);
-      pendingFileData = null;
-      document.getElementById('attachedFileNote').textContent = 'If no file is attached, viewers can still download the prompt below as a formatted PDF automatically.';
-      persistState();
-      activeCategory = 'All';
-      activePriceFilter = 'All Items';
-      renderAll();
-      e.target.reset();
-      showToast('Published to your store!');
-    });
-
-    document.getElementById('exportCatalogBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(prompts, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'liam-ai-studioz-catalog.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('Exported catalog JSON!');
     });
 
     // Newsletter
@@ -1481,7 +883,7 @@ Audit and return:
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closePromptModal(); closeAuthModal(); closeCheckoutModal(); closeAddModal();
+        closePromptModal();
       }
     });
 
